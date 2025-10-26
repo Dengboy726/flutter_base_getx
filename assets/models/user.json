@@ -1,0 +1,21 @@
+{
+  "id": 1,
+  "username": "john_doe",
+  "email": "john@example.com",
+  "firstName": "John",
+  "lastName": "Doe",
+  "age": 30,
+  "isActive": true,
+  "createdAt": "2024-01-01T00:00:00Z",
+  "profile": {
+    "avatar": "https://example.com/avatar.jpg",
+    "bio": "Software Developer",
+    "location": "New York"
+  },
+  "permissions": [
+    "read",
+    "write",
+    "admin"
+  ]
+}
+

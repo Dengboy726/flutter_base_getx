@@ -1,0 +1,72 @@
+name: base_flutter
+description: Flutter项目脚手架
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+  # 网络请求
+  dio: ^5.4.0
+
+  # 加密
+  dart_sm: ^0.1.5
+  # GetX状态管理
+  get: ^4.6.6
+  
+  # 国际化
+  intl: ^0.20.2
+  
+  # UI组件
+  cupertino_icons: ^1.0.8
+  flutter_screenutil: ^5.9.0
+  flutter_easyloading: ^3.0.5
+  
+  # 工具类
+  get_storage: ^2.1.1
+  shared_preferences: ^2.2.2
+  
+  # 权限
+  permission_handler: ^12.0.1
+  
+  # 网络监控
+  connectivity_plus: ^7.0.0
+  
+  # 数据库
+  path: ^1.8.3
+  sqflite: ^2.3.0
+
+  # 深度链接
+  app_links: ^6.4.1
+  
+  # 本地通知
+  flutter_local_notifications: ^19.5.0
+  timezone: ^0.10.1
+  
+  # 测试
+  build_runner: ^2.4.7
+  crypto: ^3.0.6
+  mockito: ^5.4.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+
+flutter:
+  uses-material-design: true
+  
+  assets:
+    - assets/images/
+    - assets/icons/
+    - assets/languages/
+    - assets/fonts/
+    - assets/models/
+

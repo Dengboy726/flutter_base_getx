@@ -1,0 +1,233 @@
+---
+globs: *view*.dart,*page*.dart,*controller*.dart
+description: Flutter性能优化指南
+---
+
+# Flutter性能优化指南
+
+## UI性能优化
+
+### 组件拆分
+- 将复杂的UI拆分为独立的私有方法
+- 使用表达式函数体 `=>` 减少函数调用开销
+- 为静态内容添加 `RepaintBoundary` 防止不必要重绘
+
+```dart
+// ✅ 推荐：组件拆分
+Widget _buildHeader(BuildContext context) => Center(
+  child: Column(children: [...]),
+);
+
+// ✅ 推荐：RepaintBoundary优化
+RepaintBoundary(
+  child: _buildHeader(context),
+),
+```
+
+### 状态管理优化
+- 使用 `Obx` 进行精确的状态监听
+- 避免在 `build` 方法中调用 `Logger` 等调试代码
+- 使用 `GetBuilder` 配合 `update(['id'])` 进行精确更新
+
+```dart
+// ✅ 推荐：Obx精确更新
+Widget _buildPasswordField() => Obx(
+  () => TextFormField(
+    obscureText: !controller.isPasswordVisible.value,
+  ),
+);
+
+// ✅ 推荐：GetBuilder精确更新
+GetBuilder<Controller>(
+  id: 'password_field',
+  builder: (controller) => TextFormField(...),
+);
+```
+
+### 主题访问优化
+- 使用 `Get.theme` 替代 `Theme.of(context)` 避免context依赖
+- 在私有方法中传递context参数
+
+```dart
+// ✅ 推荐：使用Get.theme
+color: Get.theme.primaryColor,
+color: Get.theme.textTheme.bodyMedium?.color,
+
+// ✅ 推荐：传递context参数
+Widget _buildHeader(BuildContext context) => Center(
+  child: Text(
+    'title'.tr,
+    style: TextStyle(
+      color: Theme.of(context).textTheme.headlineMedium?.color,
+    ),
+  ),
+);
+```
+
+## 控制器性能优化
+
+### 状态管理
+- 使用 `RxBool`、`RxString` 等响应式变量
+- 避免不必要的 `update()` 调用
+- 使用 `Obx` 时不需要手动调用 `update()`
+
+```dart
+// ✅ 推荐：响应式状态管理
+final RxBool isLoading = false.obs;
+final RxBool isPasswordVisible = false.obs;
+
+// ✅ 推荐：Obx自动监听，无需update
+void togglePasswordVisibility() {
+  isPasswordVisible.value = !isPasswordVisible.value;
+  // Obx会自动监听变化，无需update调用
+}
+```
+
+### 异步操作优化
+- 使用 `async/await` 正确处理异步操作
+- 避免在异步操作中使用 `await` 进行导航
+- 添加适当的错误处理
+
+```dart
+// ✅ 推荐：正确的异步处理
+Future<void> login() async {
+  try {
+    isLoading.value = true;
+    final response = await _apiService.login(...);
+    if (response.success) {
+      Get.offAllNamed(AppRoutes.tabbar); // 不使用await
+    }
+  } catch (e) {
+    // 错误处理
+  } finally {
+    isLoading.value = false;
+  }
+}
+```
+
+## 导航性能优化
+
+### 安全导航
+- 使用 `Navigator.canPop(context)` 检查导航栈状态
+- 添加导航异常处理
+- 避免重复的导航调用
+
+```dart
+// ✅ 推荐：安全导航
+void goToLogin() {
+  try {
+    if (Navigator.canPop(Get.context!)) {
+      Get.back();
+    } else {
+      Get.offAllNamed('/login');
+    }
+  } on Exception {
+    Get.offAllNamed('/login');
+  }
+}
+```
+
+### 导航栈管理
+- 使用 `Get.offAllNamed()` 清除导航栈
+- 避免使用 `await` 进行导航操作
+- 合理使用 `Get.back()` 和 `Get.offAllNamed()`
+
+## 内存管理优化
+
+### 资源释放
+- 在 `onClose()` 方法中释放控制器资源
+- 释放 `TextEditingController` 等资源
+- 释放动画控制器
+
+```dart
+@override
+void onClose() {
+  usernameController.dispose();
+  passwordController.dispose();
+  _animationController.dispose();
+  super.onClose();
+}
+```
+
+### 依赖注入优化
+- 使用 `Get.lazyPut()` 进行懒加载
+- 避免不必要的依赖注入
+- 合理使用 `Get.find<>()` 获取依赖
+
+## 渲染性能优化
+
+### Widget优化
+- 使用 `const` 构造函数减少重建
+- 避免在 `build` 方法中创建新对象
+- 使用 `ListView.builder` 处理长列表
+
+```dart
+// ✅ 推荐：使用const构造函数
+const Icon(Icons.person_outline),
+const CircularProgressIndicator(...),
+
+// ✅ 推荐：避免在build中创建对象
+// ❌ 避免：在build中创建新对象
+Widget build(BuildContext context) {
+  final style = TextStyle(...); // 避免这样做
+}
+```
+
+### 动画性能
+- 使用 `TickerProviderStateMixin` 管理动画
+- 在 `dispose` 中释放动画资源
+- 使用 `AnimatedBuilder` 优化动画性能
+
+```dart
+class _MyWidgetState extends State<MyWidget> with TickerProviderStateMixin {
+  late AnimationController _controller;
+  
+  @override
+  void initState() {
+    super.initState();
+    _controller = AnimationController(
+      duration: Duration(seconds: 1),
+      vsync: this,
+    );
+  }
+  
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+}
+```
+
+## 性能监控
+
+### 调试优化
+- 在发布版本中移除调试代码
+- 使用条件编译控制调试输出
+- 避免在生产环境中使用 `print()`
+
+```dart
+// ✅ 推荐：条件调试
+void debugLog(String message) {
+  if (kDebugMode) {
+    print(message);
+  }
+}
+```
+
+### 性能测试
+- 使用 Flutter Inspector 监控性能
+- 关注 UI 和 Raster 线程性能
+- 使用 `RepaintBoundary` 隔离重绘区域
+
+## 最佳实践总结
+
+1. **组件拆分**: 将复杂UI拆分为独立方法
+2. **状态管理**: 使用Obx进行精确更新
+3. **主题访问**: 使用Get.theme避免context依赖
+4. **导航安全**: 添加导航异常处理
+5. **资源管理**: 正确释放控制器资源
+6. **渲染优化**: 使用const构造函数和RepaintBoundary
+7. **性能监控**: 关注UI和Raster线程性能
+
+遵循这些优化指南可以显著提升Flutter应用的性能和用户体验。
