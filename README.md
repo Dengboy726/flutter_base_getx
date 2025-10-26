@@ -1,40 +1,46 @@
 # Base Flutter GetX - 企业级Flutter项目脚手架
 
-这是一个基于GetX的企业级Flutter项目脚手架，包含了完整的项目结构、常用功能和最佳实践。项目已经过全面优化，确保代码质量和可维护性。
+这是一个基于GetX的企业级Flutter项目脚手架，提供了完整的项目结构、网络请求、状态管理、错误处理等核心功能。项目采用模块化架构，支持国际化、主题切换、本地存储等企业级特性。
 
 ## 🚀 最新更新
 
-- ✅ **依赖更新**: 所有依赖已更新到最新兼容版本
-- ✅ **Firebase移除**: 移除了Firebase依赖，简化项目配置
-- ✅ **Android构建**: 修复了所有Android构建问题
-- ✅ **代码清理**: 删除了未使用的代码和依赖
-- ✅ **项目结构**: 完整的providers和models目录结构
-- ✅ **API兼容性**: 修复了所有API变更导致的错误
+- ✅ **EasyLoading集成**: 集成flutter_easyloading，提供统一的加载和错误提示
+- ✅ **网络拦截器优化**: 完善了Dio拦截器，支持请求日志、错误处理、Token刷新
+- ✅ **全局错误处理**: 统一的错误处理机制，支持网络错误、业务错误分类处理
+- ✅ **API服务增强**: 完整的API服务封装，支持文件上传、进度显示
+- ✅ **网络诊断工具**: 内置网络连接诊断和测试功能
+- ✅ **性能优化**: 遵循Flutter性能优化最佳实践
 
-## 功能特性
+## 核心功能
 
-- 🚀 **GetX状态管理** - 使用GetX进行状态管理、路由管理和依赖注入
-- 🌐 **国际化支持** - 支持中英文切换，JSON文件分离管理
-- 🎨 **主题切换** - 支持浅色/深色/跟随系统主题
-- 🌍 **网络请求** - 基于Dio的HTTP客户端，包含拦截器和错误处理
-- 📱 **响应式设计** - 使用flutter_screenutil适配不同屏幕
-- 🏗️ **模块化架构** - 遵循GetX Pattern的目录结构
-- 💾 **本地存储** - 完整的本地存储管理，支持登录持久化
-- 📝 **日志系统** - 多级别日志管理，支持调试和监控
-- 📱 **底部导航** - 完整的TabBar导航系统，支持页面切换
-- 🛡️ **安全** - 数据加密、权限管理、安全存储
-- 🔧 **错误处理** - 完善的错误处理机制和异常管理
-- 📊 **性能监控** - 实时性能监控和优化建议
-- 🌐 **网络监控** - 网络状态监控和连接质量检测
-- 💾 **智能缓存** - 高效的数据缓存策略和过期管理
-- 🗄️ **数据库ORM** - 完整的SQLite数据库支持和ORM
-- 🔔 **推送通知** - Firebase推送通知和本地通知
-- 🔗 **深度链接** - 完整的深度链接处理和导航
-- 🧪 **单元测试** - 完整的测试框架和测试用例
-- 🚀 **CI/CD** - 自动化构建、测试和部署
-- 📊 **代码质量** - 代码质量检查和规范
-- 🔧 **API常量管理** - 统一的API配置和常量管理
-- 🌐 **网络服务层** - 完整的API服务封装和错误处理
+### 🚀 状态管理与路由
+- **GetX状态管理** - 响应式状态管理、路由管理、依赖注入
+- **模块化架构** - 遵循GetX Pattern的完整目录结构
+- **底部导航** - 完整的TabBar导航系统，支持页面切换
+
+### 🌐 网络与API
+- **Dio网络客户端** - 基于Dio的HTTP客户端，支持拦截器和错误处理
+- **请求日志** - 完整的请求和响应日志记录，包含耗时统计
+- **错误拦截** - 统一的网络错误处理，支持500、401等状态码拦截
+- **Token管理** - 自动Token刷新、过期检测、并发请求处理
+- **文件上传** - 支持文件上传和进度显示
+- **网络诊断** - 内置网络连接诊断和测试工具
+
+### 🎨 用户体验
+- **EasyLoading** - 统一的加载状态和错误提示
+- **主题切换** - 支持浅色/深色/跟随系统主题
+- **国际化** - 支持中英文切换，JSON文件分离管理
+- **响应式设计** - 使用flutter_screenutil适配不同屏幕
+
+### 💾 数据管理
+- **本地存储** - 完整的本地存储管理，支持登录持久化
+- **日志系统** - 多级别日志管理，支持调试和监控
+- **API常量管理** - 统一的API配置和常量管理
+
+### 🛡️ 安全与错误处理
+- **全局错误处理** - 完善的错误处理机制和异常管理
+- **权限管理** - 完整的应用权限管理功能
+- **数据安全** - 敏感数据加密存储和安全验证
 
 ## 项目结构
 
@@ -91,29 +97,27 @@ module_name/
 ### 核心框架
 - `get: ^4.6.6` - GetX状态管理框架
 - `flutter_screenutil: ^5.9.0` - 屏幕适配工具
-- `cupertino_icons: ^1.0.8` - iOS风格图标
+- `flutter_easyloading: ^3.0.5` - 统一的加载和错误提示
 
-### 网络和存储
+### 网络请求
 - `dio: ^5.4.0` - HTTP网络请求库
-- `get_storage: ^2.1.1` - 轻量级本地存储
-- `shared_preferences: ^2.2.2` - 偏好设置存储
 - `connectivity_plus: ^7.0.0` - 网络连接监控
 
-### 通知服务
-- `flutter_local_notifications: ^19.5.0` - 本地通知
-- ~~`firebase_core: ^4.2.0`~~ - Firebase核心服务 (已移除)
-- ~~`firebase_messaging: ^16.0.3`~~ - Firebase推送通知 (已移除)
+### 数据存储
+- `get_storage: ^2.1.1` - 轻量级本地存储
+- `shared_preferences: ^2.2.2` - 偏好设置存储
+- `sqflite: ^2.3.0` - SQLite数据库
 
-### 权限和工具
+### 功能扩展
 - `permission_handler: ^12.0.1` - 权限管理
 - `app_links: ^6.4.1` - 深度链接处理
-- `sqflite: ^2.3.0` - SQLite数据库
-- `path: ^1.8.3` - 路径处理工具
+- `flutter_local_notifications: ^19.5.0` - 本地通知
+- `intl: ^0.20.2` - 国际化支持
 
 ### 开发工具
 - `flutter_lints: ^6.0.0` - 代码质量检查
-- `mockito: ^5.4.2` - 单元测试模拟
-- `build_runner: ^2.4.7` - 代码生成工具
+- `crypto: ^3.0.6` - 加密工具
+- `path: ^1.8.3` - 路径处理工具
 
 ## 快速开始
 
@@ -254,14 +258,62 @@ flutter packages pub run build_runner clean
 - 中文 (zh_CN)
 - 英文 (en_US)
 
-## 网络请求
+## 网络请求系统
 
-基于Dio的HTTP客户端，包含：
-- 请求/响应拦截器
-- 错误处理
-- 认证token自动添加
-- 语言标识自动添加
-- 完整的日志记录
+### DioClient 网络客户端
+基于Dio的HTTP客户端，提供完整的网络请求功能：
+
+#### 核心特性
+- **请求日志** - 完整的请求和响应日志，包含耗时统计
+- **错误拦截** - 统一的网络错误处理，支持500、401等状态码拦截
+- **Token管理** - 自动Token刷新、过期检测、并发请求处理
+- **防缓存** - GET请求自动添加时间戳防止缓存
+- **网络诊断** - 内置网络连接诊断和测试工具
+
+#### 使用方法
+```dart
+// 获取DioClient实例
+final dioClient = Get.find<DioClient>();
+
+// 基础请求
+final response = await dioClient.dio.get('/api/data');
+
+// 网络诊断
+await dioClient.diagnoseConnection();
+```
+
+### ApiService API服务
+提供高级API服务封装：
+
+#### 主要功能
+- **通用请求** - GET、POST、PUT、DELETE请求封装
+- **文件上传** - 支持文件上传和进度回调
+- **请求缓存** - 智能缓存管理和过期处理
+- **并发控制** - 防止重复请求和并发管理
+
+#### 使用方法
+```dart
+// 获取API服务实例
+final apiService = Get.find<ApiService>();
+
+// GET请求
+final response = await apiService.get<Map<String, dynamic>>('/users');
+
+// POST请求
+final response = await apiService.post<Map<String, dynamic>>(
+  '/auth/login',
+  data: {'username': 'user', 'password': 'pass'},
+);
+
+// 文件上传
+final response = await apiService.uploadFile(
+  '/upload',
+  filePath,
+  onSendProgress: (sent, total) {
+    print('上传进度: ${(sent / total * 100).toInt()}%');
+  },
+);
+```
 
 ## 本地存储管理
 
@@ -391,28 +443,46 @@ final data = await security.secureGet('key', 'password');
 final token = security.generateSecureToken();
 ```
 
-## 错误处理
+## 错误处理与EasyLoading
 
-### ErrorHandler 类
-
-提供完善的错误处理和异常管理：
+### 全局错误处理
+项目集成了完善的错误处理机制：
 
 #### 错误类型
-- **网络错误**: 网络连接、超时、服务器错误
-- **业务错误**: 业务逻辑异常和数据处理错误
-- **认证错误**: 登录过期、权限不足、令牌无效
-- **未知错误**: 未分类的异常和系统错误
+- **网络错误** - 连接超时、服务器错误、网络不可用
+- **业务错误** - 业务逻辑异常、数据验证错误
+- **认证错误** - Token过期、权限不足、登录失效
+- **文件上传错误** - 文件过大、格式不支持、上传失败
 
-#### 使用方法
+#### EasyLoading集成
+使用flutter_easyloading提供统一的用户体验：
+
 ```dart
-// 全局错误处理
-ErrorHandler.handleError(exception, stackTrace, context: 'API_CALL');
+// 显示加载状态
+EasyLoading.show(status: '加载中...');
 
-// 显示网络错误
-ErrorHandler.showNetworkError();
+// 显示成功提示
+EasyLoading.showSuccess('操作成功');
 
-// 显示业务错误
-ErrorHandler.showBusinessError('操作失败');
+// 显示错误提示
+EasyLoading.showError('操作失败');
+
+// 显示进度
+EasyLoading.showProgress(0.5, status: '上传中... 50%');
+
+// 隐藏加载状态
+EasyLoading.dismiss();
+```
+
+#### 网络错误自动处理
+DioInterceptor会自动拦截和处理网络错误：
+
+```dart
+// 500错误 -> "服务器内部错误"
+// 401错误 -> "未授权，请重新登录"
+// 403错误 -> "禁止访问"
+// 404错误 -> "请求的资源不存在"
+// 网络超时 -> "连接超时，请检查网络连接"
 ```
 
 ## 性能监控系统
@@ -631,316 +701,98 @@ Widget _buildNavItem(
 
 ### 常见问题
 
-1. **Firebase已移除**
+1. **网络请求失败**
    ```bash
-   # Firebase依赖已完全移除
-   # 项目不再依赖Firebase服务
-   # 使用本地通知替代推送通知
+   # 检查网络连接
+   await dioClient.diagnoseConnection();
+   
+   # 检查API配置
+   print('Base URL: ${ApiConstants.getBaseUrl()}');
    ```
 
-2. **Android构建失败**
+2. **500错误不拦截**
    ```bash
-   # 错误: core library desugaring required
-   # 解决: 已在android/app/build.gradle中配置
-   coreLibraryDesugaringEnabled true
-   dependencies {
-     coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.4'
-   }
+   # 检查拦截器顺序
+   # 确保DioInterceptor在日志拦截器之前
+   # 查看控制台调试日志
    ```
 
-3. **依赖版本冲突**
+3. **EasyLoading不显示**
+   ```bash
+   # 检查EasyLoading初始化
+   # 确保在main.dart中正确配置
+   builder: EasyLoading.init()
+   ```
+
+4. **Token刷新失败**
+   ```bash
+   # 检查refreshToken是否有效
+   # 查看网络连接状态
+   # 检查API服务器状态
+   ```
+
+5. **文件上传失败**
+   ```bash
+   # 检查文件大小限制
+   # 验证文件格式支持
+   # 检查网络连接稳定性
+   ```
+
+6. **依赖版本冲突**
    ```bash
    # 解决: 更新到最新兼容版本
    flutter pub upgrade
    flutter pub outdated
    ```
 
-4. **登录状态丢失**
-   - 检查令牌是否过期（7天有效期）
-   - 查看日志中的认证信息
-   - 验证网络连接状态
-
-5. **数据不持久**
-   - 检查存储权限
-   - 验证StorageManager初始化
-   - 查看存储状态信息
-
-6. **日志不显示**
-   - 检查日志级别设置
-   - 确认调试模式开启
-   - 查看控制台输出
-
-7. **自动登录失败**
-   - 检查网络连接
-   - 验证令牌有效性
-   - 查看登录时间是否过期
-
 ### 调试方法
 
-1. **查看存储状态**
+1. **网络诊断**
    ```dart
-   final info = StorageManager.instance.getStorageInfo();
-   print('Storage Info: $info');
+   // 执行完整的网络诊断
+   final dioClient = Get.find<DioClient>();
+   await dioClient.diagnoseConnection();
    ```
 
-2. **查看日志输出**
-   - 在调试模式下查看控制台
-   - 使用Logger记录关键操作
-   - 检查网络请求日志
+2. **查看请求日志**
+   ```dart
+   // 所有网络请求都会自动记录详细日志
+   // 包括请求地址、参数、响应数据、耗时等
+   ```
 
-3. **测试登录流程**
-   - 验证登录API调用
-   - 检查令牌保存
-   - 测试自动登录逻辑
+3. **检查错误拦截**
+   ```dart
+   // 查看控制台调试日志
+   // DioInterceptor会输出详细的错误处理信息
+   ```
 
-## 数据库ORM系统
+4. **测试API连接**
+   ```dart
+   // 使用公共测试API验证网络功能
+   final response = await dioClient.dio.get('https://httpbin.org/status/500');
+   ```
 
-### DatabaseHelper 类
+## 开发规范
 
-提供完整的SQLite数据库支持：
+### 架构规范
+- **GetX Pattern** - 遵循GetX的模块化架构
+- **响应式设计** - 使用Obx和GetBuilder进行状态管理
+- **依赖注入** - 使用GetX的依赖注入系统
 
-#### 主要功能
-- **数据库管理**: 自动创建、升级、初始化数据库
-- **表结构**: 用户、消息、缓存、日志、性能指标表
-- **事务支持**: 完整的事务处理机制
-- **数据清理**: 自动清理过期数据
+### 网络请求规范
+- **统一错误处理** - 使用DioInterceptor处理所有网络错误
+- **请求日志** - 所有请求都会自动记录详细日志
+- **Token管理** - 自动处理Token刷新和过期
 
-#### 使用方法
-```dart
-// 获取数据库实例
-final db = DatabaseHelper();
+### 用户体验规范
+- **统一加载提示** - 使用EasyLoading显示加载状态
+- **错误提示** - 网络错误自动显示用户友好的提示
+- **国际化** - 所有用户可见文本都支持多语言
 
-// 执行事务
-await db.transaction((txn) async {
-  await txn.insert('users', userData);
-  await txn.insert('messages', messageData);
-});
-
-// 获取数据库统计
-final stats = await db.getDatabaseStats();
-```
-
-## 推送通知系统
-
-### NotificationService 类
-
-提供完整的推送通知功能：
-
-#### 主要功能
-- **Firebase集成**: 完整的FCM推送通知支持
-- **本地通知**: 应用内通知和提醒
-- **权限管理**: 通知权限请求和管理
-- **主题订阅**: 支持主题订阅和取消订阅
-
-#### 使用方法
-```dart
-// 获取通知服务实例
-final notification = NotificationService.instance;
-
-// 发送本地通知
-await notification.sendLocalNotification(
-  title: '新消息',
-  body: '您有一条新消息',
-);
-
-// 订阅主题
-await notification.subscribeToTopic('news');
-```
-
-## 深度链接系统
-
-### DeeplinkService 类
-
-提供完整的深度链接处理：
-
-#### 主要功能
-- **链接解析**: 自动解析深度链接参数
-- **页面导航**: 根据链接自动导航到相应页面
-- **参数处理**: 支持复杂的链接参数传递
-- **历史记录**: 链接访问历史记录
-
-#### 使用方法
-```dart
-// 获取深度链接服务实例
-final deeplink = DeeplinkService.instance;
-
-// 生成深度链接
-final link = deeplink.generateDeeplink(
-  path: '/profile',
-  params: {'user_id': '123'},
-);
-
-// 生成分享链接
-final shareLink = deeplink.generateShareLink(
-  path: '/home',
-  params: {'tab': 'news'},
-);
-```
-
-## 单元测试系统
-
-### 测试框架
-
-完整的单元测试支持：
-
-#### 测试覆盖
-- **存储管理测试**: StorageManager功能测试
-- **错误处理测试**: ErrorHandler异常处理测试
-- **安全功能测试**: SecurityManager加密功能测试
-- **性能监控测试**: PerformanceMonitor指标测试
-
-#### 运行测试
-```bash
-# 运行所有测试
-flutter test
-
-# 运行特定测试
-flutter test test/unit/storage_manager_test.dart
-
-# 生成测试覆盖率报告
-flutter test --coverage
-```
-
-## CI/CD 自动化
-
-### GitHub Actions
-
-完整的自动化流程：
-
-#### 持续集成
-- **代码检查**: 自动代码格式化和lint检查
-- **单元测试**: 自动运行测试并生成覆盖率报告
-- **安全扫描**: 自动安全漏洞扫描
-- **构建验证**: 多平台构建验证
-
-#### 持续部署
-- **自动发布**: 标签触发自动发布流程
-- **应用商店**: 自动上传到Google Play和App Store
-- **版本管理**: 自动版本号管理和发布说明
-
-## 代码质量保证
-
-### 质量检查工具
-
-完整的代码质量保证：
-
-#### 静态分析
-- **代码规范**: 严格的代码风格检查
-- **类型安全**: 强类型检查和空安全
-- **性能分析**: 代码性能问题检测
-- **安全扫描**: 安全漏洞和风险检测
-
-#### 质量指标
-- **代码覆盖率**: 测试覆盖率统计
-- **复杂度分析**: 代码复杂度评估
-- **重复代码**: 重复代码检测
-- **依赖分析**: 依赖关系分析
-
-## API常量管理系统
-
-### ApiConstants 类
-
-提供统一的API配置和常量管理：
-
-#### 主要功能
-- **环境配置**: 支持开发、测试、预发布、生产环境
-- **API端点**: 统一的API端点管理
-- **状态码**: HTTP状态码常量
-- **错误代码**: 业务错误代码定义
-- **请求参数**: 统一的请求参数名称
-- **响应字段**: 统一的响应字段名称
-- **缓存配置**: 缓存键和过期时间管理
-- **文件配置**: 文件类型和大小限制
-
-#### 使用方法
-```dart
-// 获取API基础URL
-final baseUrl = ApiConstants.getBaseUrl();
-
-// 获取完整API URL
-final loginUrl = ApiConstants.getApiUrl(ApiConstants.Endpoints.login);
-
-// 使用状态码
-if (response.statusCode == ApiConstants.StatusCodes.unauthorized) {
-  // 处理未授权
-}
-
-// 使用错误代码
-if (error.code == ApiConstants.ErrorCodes.authTokenExpired) {
-  // 处理令牌过期
-}
-```
-
-## 网络服务层
-
-### ApiService 类
-
-提供完整的API服务封装：
-
-#### 主要功能
-- **通用请求**: GET、POST、PUT、DELETE请求封装
-- **文件上传**: 支持文件上传和进度回调
-- **分页请求**: 统一的分页数据处理
-- **响应处理**: 统一的响应数据解析
-- **错误处理**: 分类错误处理和用户友好提示
-
-#### 使用方法
-```dart
-// 获取API服务实例
-final apiService = ApiService.instance;
-
-// GET请求
-final response = await apiService.get<Map<String, dynamic>>('/users');
-
-// POST请求
-final response = await apiService.post<Map<String, dynamic>>(
-  '/auth/login',
-  data: {'username': 'user', 'password': 'pass'},
-);
-
-// 分页请求
-final response = await apiService.getPaginated<Map<String, dynamic>>(
-  '/messages',
-  page: 1,
-  pageSize: 20,
-);
-```
-
-### AuthApiService 类
-
-提供认证相关的API服务：
-
-#### 主要功能
-- **用户登录**: 完整的登录流程
-- **用户注册**: 用户注册和验证
-- **密码管理**: 忘记密码、重置密码、修改密码
-- **令牌管理**: 刷新令牌、验证令牌
-- **邮箱验证**: 邮箱验证和重新发送验证邮件
-
-#### 使用方法
-```dart
-// 获取认证API服务实例
-final authService = AuthApiService.instance;
-
-// 用户登录
-final response = await authService.login(
-  username: 'username',
-  password: 'password',
-  rememberMe: true,
-);
-
-// 用户注册
-final response = await authService.register(
-  username: 'username',
-  email: 'email@example.com',
-  password: 'password',
-);
-
-// 忘记密码
-final response = await authService.forgotPassword(
-  email: 'email@example.com',
-);
-```
+### 代码质量规范
+- **日志记录** - 重要操作都要记录日志
+- **错误处理** - 完善的异常处理和错误恢复
+- **性能优化** - 遵循Flutter性能优化最佳实践
 
 ## 许可证
 
